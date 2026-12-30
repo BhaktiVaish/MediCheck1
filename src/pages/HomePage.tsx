@@ -11,6 +11,7 @@ import {
   CalendarClock,
   ShieldCheck,
   Database,
+  Film,
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { apiFetch } from '../lib/api';
@@ -240,6 +241,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   >
                     Explore Workflow
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/demo-video')}
+                    className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#087F82] hover:text-[#06696C] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Film className="w-4 h-4" />
+                    Watch Demo Video
+                  </button>
                 </div>
 
                 {/* Inline public verification lookup */}
@@ -645,6 +654,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a href="#home" className="hover:text-white transition-colors">Home</a>
             <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
             <button type="button" onClick={() => onNavigate('/verify')} className="hover:text-white transition-colors">Verify Batch</button>
+            <button type="button" onClick={() => onNavigate('/demo-video')} className="hover:text-white transition-colors">Demo Video</button>
             <button type="button" onClick={() => onNavigate('/flask-project')} className="hover:text-white transition-colors">Flask Package</button>
             <button type="button" onClick={() => onNavigate('/login')} className="hover:text-white transition-colors">Login</button>
             <button type="button" onClick={() => onNavigate('/register')} className="hover:text-white transition-colors">Register</button>

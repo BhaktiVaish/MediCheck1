@@ -13,6 +13,7 @@ import { ExpiryPage } from './pages/ExpiryPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { AuditPage } from './pages/AuditPage';
 import { FlaskProjectPage } from './pages/FlaskProjectPage';
+import { DemoVideoPage } from './pages/DemoVideoPage';
 
 function parseLocation() {
   return {
@@ -48,6 +49,7 @@ function RouterView() {
   if (pathname === '/register') return <AuthPage mode="register" onNavigate={navigate} />;
   if (pathname === '/forgot-password') return <AuthPage mode="forgot" onNavigate={navigate} />;
   if (pathname === '/flask-project') return <FlaskProjectPage onNavigate={navigate} />;
+  if (pathname === '/demo-video') return <DemoVideoPage onNavigate={navigate} />;
   if (pathname === '/verify') return <VerifyPage onNavigate={navigate} />;
   if (pathname.startsWith('/verify/')) {
     const code = decodeURIComponent(pathname.slice('/verify/'.length));

@@ -114,6 +114,51 @@ app.get('/uploads/:filename', (req, res) => {
   res.sendFile(resolved);
 });
 
+// Serve ready-made MediCheck HD walkthrough video with HTTP Range support & download mode
+app.get('/api/demo-video', (req, res) => {
+  const videoPath = path.resolve(UPLOAD_DIR, 'medicheck-demo.mp4');
+  if (!videoPath.startsWith(UPLOAD_DIR + path.sep) || !fs.existsSync(videoPath)) {
+    res.status(404).json({ error: 'Demo video is not available.' });
+    return;
+  }
+
+  const stat = fs.statSync(videoPath);
+  const totalSize = stat.size;
+  const isDownload = req.query.download === '1';
+
+  res.setHeader('Content-Type', 'video/mp4');
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  if (isDownload) {
+    res.setHeader('Content-Disposition', 'attachment; filename="MediCheck-Demo-Video.mp4"');
+  } else {
+    res.setHeader('Content-Disposition', 'inline; filename="MediCheck-Demo-Video.mp4"');
+  }
+
+  const range = req.headers.range;
+  if (range && !isDownload) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (!match) {
+      res.status(416).setHeader('Content-Range', `bytes */${totalSize}`).end();
+      return;
+    }
+    const start = match[1] ? Number(match[1]) : 0;
+    const end = match[2] ? Math.min(Number(match[2]), totalSize - 1) : totalSize - 1;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= totalSize) {
+      res.status(416).setHeader('Content-Range', `bytes */${totalSize}`).end();
+      return;
+    }
+    res.status(206);
+    res.setHeader('Content-Range', `bytes ${start}-${end}/${totalSize}`);
+    res.setHeader('Content-Length', String(end - start + 1));
+    fs.createReadStream(videoPath, { start, end }).pipe(res);
+    return;
+  }
+
+  res.setHeader('Content-Length', String(totalSize));
+  fs.createReadStream(videoPath).pipe(res);
+});
+
 // ==================== HEALTH & META ====================
 app.get('/api/health', (_req, res) => {
   const hasGemini = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');

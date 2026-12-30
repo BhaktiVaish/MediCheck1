@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  Film,
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { useAuth } from '../context/AuthContext';
@@ -48,6 +49,7 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
     title: 'Governance',
     items: [
       { path: '/audit', label: 'Audit Log', icon: ShieldCheck, roles: ['Admin'] },
+      { path: '/demo-video', label: 'Demo Video', icon: Film },
       { path: '/flask-project', label: 'Flask Source & Docs', icon: Code2 },
     ],
   },

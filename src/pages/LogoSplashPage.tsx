@@ -181,6 +181,14 @@ export function LogoSplashPage({ onNavigate }: LogoSplashPageProps) {
         <span aria-hidden="true" className="text-white/20">·</span>
         <button
           type="button"
+          onClick={() => onNavigate('/demo-video')}
+          className="hover:text-white transition-colors"
+        >
+          Demo Video
+        </button>
+        <span aria-hidden="true" className="text-white/20">·</span>
+        <button
+          type="button"
           onClick={() => onNavigate('/verify')}
           className="hover:text-white transition-colors"
         >
