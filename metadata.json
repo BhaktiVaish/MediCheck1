@@ -1,0 +1,6 @@
+{
+  "name": "MediCheck",
+  "description": "AI-Assisted Medicine Quality Intelligence and Verification System with SQLite batch registry, parameter range testing, decision-support analysis, QR verification, PDF reporting, expiry monitoring, audit logs, and a complete downloadable Flask source package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
